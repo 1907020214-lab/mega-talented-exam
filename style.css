@@ -1,0 +1,531 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #eef2f7;
+    color: #222;
+}
+
+/* HEADER */
+
+header {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+header h1 {
+    margin: 8px 0 5px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+/* LOGIN */
+
+.login-box {
+    width: 380px;
+    max-width: 92%;
+    margin: 55px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #d0d0d0;
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #123c69;
+    margin-top: 0;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #c9c9c9;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #123c69;
+}
+
+
+/* BUTTONS */
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #123c69;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0b2b4b;
+}
+
+.add-button {
+    background: #168447;
+}
+
+.add-button:hover {
+    background: #106637;
+}
+
+.logout-button {
+    width: auto;
+    padding: 9px 18px;
+    background: #b3261e;
+}
+
+.logout-button:hover {
+    background: #8f1d18;
+}
+
+.cancel-button {
+    background: #777;
+}
+
+
+/* ERROR */
+
+#loginError {
+    color: #d00000;
+    font-weight: bold;
+}
+
+
+/* DASHBOARD */
+
+.dashboard {
+    display: none;
+    width: 94%;
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #d7d7d7;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    color: #123c69;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+    color: #666;
+}
+
+
+/* SEARCH */
+
+.student-search {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f7fa;
+    border-radius: 10px;
+}
+
+.student-search h3 {
+    margin-top: 0;
+    color: #123c69;
+}
+
+
+/* STUDENT PROFILE */
+
+.student-card {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+}
+
+.student-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.student-photo {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    border: 2px solid #123c69;
+    border-radius: 8px;
+}
+
+.student-details {
+    flex: 1;
+}
+
+.student-details h2 {
+    color: #123c69;
+    margin-top: 0;
+}
+
+.student-details p {
+    margin: 7px 0;
+}
+
+
+/* FORM */
+
+#studentForm {
+    margin-top: 25px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+#studentForm h2,
+#attendanceSection h2,
+#academicSection h2,
+#competitiveSection h2,
+#progressSection h2 {
+    color: #123c69;
+}
+
+#studentForm label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.photo-preview {
+    display: block;
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    margin: 10px 0;
+    border: 2px solid #123c69;
+    border-radius: 8px;
+}
+
+
+/* SECTIONS */
+
+#attendanceSection,
+#academicSection,
+#competitiveSection,
+#progressSection {
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+
+/* TABLES */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    background: white;
+}
+
+th {
+    background: #123c69;
+    color: white;
+    padding: 10px;
+    border: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+td {
+    padding: 9px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f5f7fa;
+}
+
+
+/* ATTENDANCE */
+
+.attendance-input {
+    width: 90px;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+}
+
+
+/* EXAM FORMS */
+
+#academicExamForm,
+#competitiveExamForm {
+    padding: 18px;
+    background: #f5f7fa;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+#academicExamForm label,
+#competitiveExamForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* PROGRESS REPORT */
+
+.progress-report {
+    margin-top: 20px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #aaa;
+}
+
+.progress-title {
+    text-align: center;
+    font-size: 26px;
+    color: #123c69;
+    margin-bottom: 20px;
+}
+
+.progress-student {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 20px;
+}
+
+.progress-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.progress-photo {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    border: 2px solid #123c69;
+}
+
+.progress-info {
+    flex: 1;
+}
+
+.progress-info h3 {
+    margin-top: 0;
+    color: #123c69;
+}
+
+.progress-section-title {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #123c69;
+    border-bottom: 2px solid #123c69;
+    padding-bottom: 5px;
+}
+
+
+/* SIGNATURES */
+
+.signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 70px;
+    padding: 0 30px;
+}
+
+.signature-box {
+    width: 220px;
+    text-align: center;
+}
+
+.signature-line {
+    border-top: 1px solid #222;
+    margin-bottom: 8px;
+}
+
+
+/* HIDE */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard {
+        width: 96%;
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+
+    .student-header,
+    .progress-student {
+        flex-direction: column;
+    }
+
+    .signatures {
+        flex-direction: column;
+        gap: 50px;
+        align-items: center;
+    }
+}
+
+
+/* PRINT / A4 PDF */
+
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+        margin: 0;
+    }
+
+    header,
+    .login-box,
+    .dashboard-header,
+    .student-search,
+    #studentForm,
+    #attendanceSection,
+    #academicSection,
+    #competitiveSection,
+    #progressSection > button {
+        display: none !important;
+    }
+
+    .dashboard {
+        display: block !important;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    #progressSection {
+        display: block !important;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    .progress-report {
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .progress-title {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .progress-student {
+        gap: 15px;
+        padding-bottom: 15px;
+        page-break-inside: avoid;
+    }
+
+    .progress-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .progress-photo {
+        width: 90px;
+        height: 115px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    th {
+        padding: 6px;
+    }
+
+    td {
+        padding: 6px;
+    }
+
+    .progress-section-title {
+        font-size: 15px;
+        margin-top: 18px;
+    }
+
+    .signatures {
+        margin-top: 45px;
+    }
+}

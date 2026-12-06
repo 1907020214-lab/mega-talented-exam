@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Talent Exam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <img src="logo.png" class="logo" alt="Mega Talent Exam">
+    <h1>MEGA TALENT EXAM</h1>
+    <p>Student Management & Performance Analysis</p>
+</header>
+
+
+<!-- TEACHER LOGIN -->
+<section id="loginPage" class="login-box">
+
+    <h2>Teacher Login</h2>
+
+    <input
+        type="text"
+        id="teacherId"
+        placeholder="Teacher ID"
+    >
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+    >
+
+    <button onclick="login()">LOGIN</button>
+
+    <p id="loginError"></p>
+
+</section>
+
+<!-- STUDENT LOGIN -->
+<section id="studentLoginPage" class="login-box">
+
+    <h2>Student Login</h2>
+
+    <input
+        type="email"
+        id="studentEmail"
+        placeholder="Student Email"
+    >
+
+    <input
+        type="password"
+        id="studentPassword"
+        placeholder="Password"
+    >
+
+    <button onclick="studentLogin()">STUDENT LOGIN</button>
+
+    <p id="studentLoginError"></p>
+
+</section>
+
+
+<!-- STUDENT DASHBOARD -->
+<section id="studentDashboard" class="dashboard" style="display:none;">
+
+    <div class="dashboard-header">
+        <h2>Student Dashboard</h2>
+        <button onclick="studentLogout()" class="logout-button">
+            LOGOUT
+        </button>
+    </div>
+
+    <div id="studentProfileView"></div>
+
+    <h3>My Attendance</h3>
+    <div id="studentAttendanceView"></div>
+
+    <h3>My Academic Results</h3>
+    <div id="studentAcademicView"></div>
+
+    <h3>My Competitive Results</h3>
+    <div id="studentCompetitiveView"></div>
+
+</section>
+
+
+
+
+<!-- TEACHER DASHBOARD -->
+<section id="dashboard" class="dashboard">
+
+    <div class="dashboard-header">
+
+        <div>
+            <h2>Teacher Dashboard</h2>
+            <p>Student Management & Performance</p>
+        </div>
+
+        <button onclick="logout()" class="logout-button">
+            LOGOUT
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH STUDENT -->
+    <div class="student-search">
+
+        <h3>Student Search</h3>
+
+        <input
+            type="text"
+            id="sucSearch"
+            placeholder="Enter Student SUC"
+        >
+
+        <button onclick="searchStudent()">
+            SEARCH STUDENT
+        </button>
+
+        <button onclick="showAddStudent()" class="add-button">
+            + ADD STUDENT
+        </button>
+
+    </div>
+
+
+    <!-- STUDENT PROFILE -->
+    <div id="studentProfile"></div>
+
+
+    <!-- ADD / UPDATE STUDENT -->
+    <div id="studentForm" class="hidden">
+
+        <h2>Student Information</h2>
+
+        <input id="studentSUC" placeholder="SUC Code">
+        <input id="studentID" placeholder="Student ID">
+        <input id="hallTicket" placeholder="Hall Ticket Number">
+        <input id="studentName" placeholder="Student Name">
+        <input id="studentClass" placeholder="Class / Course">
+
+        <label>Student Photo</label>
+
+        <input
+            type="file"
+            id="studentPhoto"
+            accept="image/*"
+            onchange="previewPhoto(event)"
+        >
+
+        <img
+            id="photoPreview"
+            class="photo-preview"
+            alt="Student Photo Preview"
+        >
+
+        <button onclick="saveStudent()">
+            SAVE STUDENT
+        </button>
+
+        <button onclick="cancelStudentForm()" class="cancel-button">
+            CANCEL
+        </button>
+
+    </div>
+
+
+    <!-- ATTENDANCE -->
+    <div id="attendanceSection" class="hidden">
+
+        <h2>Attendance</h2>
+
+        <div id="attendanceTable"></div>
+
+        <button onclick="saveAttendance()">
+            SAVE ATTENDANCE
+        </button>
+
+    </div>
+
+
+    <!-- ACADEMIC EXAMS -->
+    <div id="academicSection" class="hidden">
+
+        <h2>Academic Exams</h2>
+
+        <div id="academicExamForm">
+
+            <input
+                type="text"
+                id="academicExamName"
+                placeholder="Academic Exam Name"
+            >
+
+            <label>Exam Date</label>
+
+            <input
+                type="date"
+                id="academicExamDate"
+            >
+
+            <input
+                type="number"
+                id="academicEnglish"
+                placeholder="English Marks"
+            >
+
+            <input
+                type="number"
+                id="academicMaths"
+                placeholder="Maths Marks"
+            >
+
+            <input
+                type="number"
+                id="academicSanskrit"
+                placeholder="Sanskrit Marks"
+            >
+
+            <input
+                type="number"
+                id="academicTotalMarks"
+                placeholder="Maximum Total Marks"
+            >
+
+            <input
+                type="number"
+                id="academicRank"
+                placeholder="Rank"
+            >
+
+        </div>
+
+        <button onclick="addAcademicExam()">
+            + ADD ACADEMIC EXAM
+        </button>
+
+        <div id="academicExamTable"></div>
+
+    </div>
+
+
+    <!-- COMPETITIVE EXAMS -->
+    <div id="competitiveSection" class="hidden">
+
+        <h2>Competitive Exams</h2>
+
+        <div id="competitiveExamForm">
+
+            <input
+                type="text"
+                id="competitiveExamName"
+                placeholder="Competitive Exam Name"
+            >
+
+            <label>Exam Date</label>
+
+            <input
+                type="date"
+                id="competitiveExamDate"
+            >
+
+            <input
+                type="number"
+                id="competitiveEnglish"
+                placeholder="English Marks"
+            >
+
+            <input
+                type="number"
+                id="competitiveMaths"
+                placeholder="Maths Marks"
+            >
+
+            <input
+                type="number"
+                id="competitiveScience"
+                placeholder="Science Marks"
+            >
+
+            <input
+                type="number"
+                id="competitiveTotalMarks"
+                placeholder="Maximum Total Marks"
+            >
+
+            <input
+                type="number"
+                id="competitiveRank"
+                placeholder="Rank"
+            >
+
+        </div>
+
+        <button onclick="addCompetitiveExam()">
+            + ADD COMPETITIVE EXAM
+        </button>
+
+        <div id="competitiveExamTable"></div>
+
+    </div>
+
+
+    <!-- PROGRESS REPORT -->
+    <div id="progressSection" class="hidden">
+
+        <h2>MEGA TALENT EXAM PROGRESS</h2>
+
+        <div id="progressReport"></div>
+
+        <button onclick="downloadProgressPDF()">
+            DOWNLOAD PROGRESS AS PDF
+        </button>
+
+    </div>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
